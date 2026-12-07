@@ -1,0 +1,4 @@
+# Dépendances du projet (installation : pip install -r requirements.txt)
+selenium>=4.20        # pilotage du navigateur ; Selenium Manager télécharge le driver
+pytest>=8.0           # exécution des cas de test et assertions
+pytest-html>=4.1      # rapport d'exécution HTML (captures d'écran incluses)

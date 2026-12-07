@@ -1,0 +1,404 @@
+{
+  "application": "ParaBank - https://parabank.parasoft.com/parabank/",
+  "fonctionnalites": [
+    {
+      "code": "F1",
+      "nom": "Inscription",
+      "page": "register.htm",
+      "responsable": "Iyed Gasmi",
+      "script": "tests/test_01_inscription.py",
+      "page_object": "pages/register_page.py"
+    },
+    {
+      "code": "F2",
+      "nom": "Connexion / Déconnexion",
+      "page": "index.htm, logout.htm",
+      "responsable": "Hakim Louleb",
+      "script": "tests/test_02_connexion.py",
+      "page_object": "pages/login_page.py"
+    },
+    {
+      "code": "F3",
+      "nom": "Ouverture de compte",
+      "page": "openaccount.htm",
+      "responsable": "Achraf Louati",
+      "script": "tests/test_03_ouverture_compte.py",
+      "page_object": "pages/open_account_page.py"
+    },
+    {
+      "code": "F4",
+      "nom": "Virement",
+      "page": "transfer.htm",
+      "responsable": "Louay Sakli",
+      "script": "tests/test_04_virement.py",
+      "page_object": "pages/transfer_page.py"
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": "TC-REG-01",
+      "fonctionnalite": "F1 - Inscription",
+      "responsable": "Iyed Gasmi",
+      "titre": "Inscription avec des données valides",
+      "technique": "Partition d'équivalence (classe valide) et valeur limite haute (20 caractères)",
+      "priorite": "Haute",
+      "preconditions": "Aucun client connecté ; nom d'utilisateur jamais utilisé.",
+      "etapes": [
+        "Ouvrir la page d'accueil puis cliquer sur « Register ».",
+        "Remplir tous les champs avec des données valides (Username de 20 caractères).",
+        "Saisir le même mot de passe dans « Password » et « Confirm ».",
+        "Cliquer sur « Register »."
+      ],
+      "donnees": "First Name = Amine ; Last Name = Testeur ; Address = 12 Rue du Lac Leman ; City = Tunis ; State = TN ; Zip Code = 1053 ; Phone # = 71000000 ; SSN = 123-45-6789 ; Password = Confirm = Qa!ParaBank2026 ; Username = 20 caractères uniques",
+      "resultat_attendu": "Titre « Welcome <username> » et message « Your account was created successfully. You are now logged in. » ; le menu « Account Services » et le texte « Welcome Amine Testeur » s'affichent.",
+      "script": "tests/test_01_inscription.py",
+      "fonction_automatisee": "test_tc_reg_01_inscription_valide"
+    },
+    {
+      "id": "TC-REG-02",
+      "fonctionnalite": "F1 - Inscription",
+      "responsable": "Iyed Gasmi",
+      "titre": "Soumission du formulaire vide",
+      "technique": "Partition d'équivalence (classe invalide : champs obligatoires vides)",
+      "priorite": "Haute",
+      "preconditions": "Aucun client connecté.",
+      "etapes": [
+        "Ouvrir la page register.htm.",
+        "Laisser tous les champs vides.",
+        "Cliquer sur « Register »."
+      ],
+      "donnees": "Aucune donnée saisie",
+      "resultat_attendu": "Un message sous chacun des 10 champs obligatoires (« First name is required. », …, « Password confirmation is required. ») ; aucun message pour « Phone # » ; aucun compte créé.",
+      "script": "tests/test_01_inscription.py",
+      "fonction_automatisee": "test_tc_reg_02_formulaire_vide"
+    },
+    {
+      "id": "TC-REG-03",
+      "fonctionnalite": "F1 - Inscription",
+      "responsable": "Iyed Gasmi",
+      "titre": "Confirmation du mot de passe différente",
+      "technique": "Table de décision (mot de passe × confirmation)",
+      "priorite": "Moyenne",
+      "preconditions": "Aucun client connecté.",
+      "etapes": [
+        "Ouvrir la page register.htm.",
+        "Remplir tous les champs avec des données valides.",
+        "Saisir une confirmation différente du mot de passe.",
+        "Cliquer sur « Register »."
+      ],
+      "donnees": "Password = Qa!ParaBank2026 ; Confirm = Qa!ParaBank2026X",
+      "resultat_attendu": "Message « Passwords did not match. » sous le champ « Confirm » ; aucun compte créé.",
+      "script": "tests/test_01_inscription.py",
+      "fonction_automatisee": "test_tc_reg_03_mots_de_passe_differents"
+    },
+    {
+      "id": "TC-REG-04",
+      "fonctionnalite": "F1 - Inscription",
+      "responsable": "Iyed Gasmi",
+      "titre": "Nom d'utilisateur déjà existant",
+      "technique": "Estimation d'erreur (contrainte d'unicité)",
+      "priorite": "Haute",
+      "preconditions": "Un client de nom d'utilisateur U existe et s'est déconnecté.",
+      "etapes": [
+        "Créer un client U puis cliquer sur « Log Out ».",
+        "Ouvrir la page register.htm.",
+        "Remplir le formulaire avec Username = U.",
+        "Cliquer sur « Register »."
+      ],
+      "donnees": "Username = nom d'utilisateur U déjà enregistré",
+      "resultat_attendu": "Message « This username already exists. » sous le champ « Username » ; aucun compte créé.",
+      "script": "tests/test_01_inscription.py",
+      "fonction_automatisee": "test_tc_reg_04_username_existant"
+    },
+    {
+      "id": "TC-REG-05",
+      "fonctionnalite": "F1 - Inscription",
+      "responsable": "Iyed Gasmi",
+      "titre": "Valeur limite : nom d'utilisateur de 21 caractères",
+      "technique": "Analyse des valeurs limites (longueur maximale = 20 caractères)",
+      "priorite": "Moyenne",
+      "preconditions": "Aucun client connecté.",
+      "etapes": [
+        "Ouvrir la page register.htm.",
+        "Remplir tous les champs avec des données valides et un Username de 21 caractères.",
+        "Cliquer sur « Register »."
+      ],
+      "donnees": "First Name = Amine ; Last Name = Testeur ; Address = 12 Rue du Lac Leman ; City = Tunis ; State = TN ; Zip Code = 1053 ; Phone # = 71000000 ; SSN = 123-45-6789 ; Password = Confirm = Qa!ParaBank2026 ; Username = 21 caractères",
+      "resultat_attendu": "Inscription refusée avec un message explicite indiquant la longueur maximale (20 caractères).",
+      "script": "tests/test_01_inscription.py",
+      "fonction_automatisee": "test_tc_reg_05_username_trop_long"
+    },
+    {
+      "id": "TC-LOG-01",
+      "fonctionnalite": "F2 - Connexion / Déconnexion",
+      "responsable": "Hakim Louleb",
+      "titre": "Connexion avec des identifiants valides",
+      "technique": "Partition d'équivalence (classe valide) ; cas d'utilisation (scénario nominal)",
+      "priorite": "Haute",
+      "preconditions": "Un client existe et n'est pas connecté.",
+      "etapes": [
+        "Ouvrir la page index.htm.",
+        "Saisir le Username et le Password du client.",
+        "Cliquer sur « Log In »."
+      ],
+      "donnees": "Identifiants du client créé pour le test",
+      "resultat_attendu": "Redirection vers overview.htm : titre « Accounts Overview », texte « Welcome Amine Testeur » et lien « Log Out » visibles.",
+      "script": "tests/test_02_connexion.py",
+      "fonction_automatisee": "test_tc_log_01_connexion_valide"
+    },
+    {
+      "id": "TC-LOG-02",
+      "fonctionnalite": "F2 - Connexion / Déconnexion",
+      "responsable": "Hakim Louleb",
+      "titre": "Connexion avec un mot de passe incorrect",
+      "technique": "Partition d'équivalence (classe invalide)",
+      "priorite": "Haute",
+      "preconditions": "Un client existe et n'est pas connecté.",
+      "etapes": [
+        "Ouvrir la page index.htm.",
+        "Saisir un Username existant et un mot de passe incorrect.",
+        "Cliquer sur « Log In »."
+      ],
+      "donnees": "Password = MauvaisMotDePasse1",
+      "resultat_attendu": "Titre « Error! » et message « The username and password could not be verified. » ; aucune session ouverte.",
+      "script": "tests/test_02_connexion.py",
+      "fonction_automatisee": "test_tc_log_02_mot_de_passe_incorrect"
+    },
+    {
+      "id": "TC-LOG-03",
+      "fonctionnalite": "F2 - Connexion / Déconnexion",
+      "responsable": "Hakim Louleb",
+      "titre": "Connexion avec des champs vides",
+      "technique": "Partition d'équivalence (classe invalide : champs vides)",
+      "priorite": "Moyenne",
+      "preconditions": "Aucun client connecté.",
+      "etapes": [
+        "Ouvrir la page index.htm.",
+        "Laisser Username et Password vides.",
+        "Cliquer sur « Log In »."
+      ],
+      "donnees": "Aucune donnée saisie",
+      "resultat_attendu": "Message « Please enter a username and password. » ; aucune session ouverte.",
+      "script": "tests/test_02_connexion.py",
+      "fonction_automatisee": "test_tc_log_03_champs_vides"
+    },
+    {
+      "id": "TC-LOG-04",
+      "fonctionnalite": "F2 - Connexion / Déconnexion",
+      "responsable": "Hakim Louleb",
+      "titre": "Déconnexion (Log Out)",
+      "technique": "Test de transition d'états (Connecté → Déconnecté)",
+      "priorite": "Haute",
+      "preconditions": "Le client est connecté.",
+      "etapes": [
+        "Se connecter avec un compte valide.",
+        "Cliquer sur « Log Out » dans le menu « Account Services »."
+      ],
+      "donnees": "Identifiants du client créé pour le test",
+      "resultat_attendu": "Retour sur index.htm ; le panneau « Customer Login » réapparaît ; le lien « Log Out » n'est plus affiché.",
+      "script": "tests/test_02_connexion.py",
+      "fonction_automatisee": "test_tc_log_04_deconnexion"
+    },
+    {
+      "id": "TC-LOG-05",
+      "fonctionnalite": "F2 - Connexion / Déconnexion",
+      "responsable": "Hakim Louleb",
+      "titre": "Accès direct à une page protégée après déconnexion",
+      "technique": "Transition d'états (Déconnecté → page protégée) ; estimation d'erreur (sécurité)",
+      "priorite": "Haute",
+      "preconditions": "Le client vient de se déconnecter.",
+      "etapes": [
+        "Se connecter puis cliquer sur « Log Out ».",
+        "Saisir directement l'URL …/parabank/overview.htm dans la barre d'adresse."
+      ],
+      "donnees": "URL https://parabank.parasoft.com/parabank/overview.htm",
+      "resultat_attendu": "Aucune donnée de compte affichée ; invitation à se connecter (« You must be logged in to use this feature. ») sans erreur technique.",
+      "script": "tests/test_02_connexion.py",
+      "fonction_automatisee": "test_tc_log_05_page_protegee_apres_deconnexion"
+    },
+    {
+      "id": "TC-OPN-01",
+      "fonctionnalite": "F3 - Ouverture de compte",
+      "responsable": "Achraf Louati",
+      "titre": "Affichage du formulaire d'ouverture de compte",
+      "technique": "Test basé sur une checklist (éléments de l'interface)",
+      "priorite": "Moyenne",
+      "preconditions": "Client connecté possédant son compte initial.",
+      "etapes": [
+        "Cliquer sur « Open New Account » dans le menu « Account Services ».",
+        "Observer la liste des types, le message de dépôt minimum et la liste des comptes sources."
+      ],
+      "donnees": "Aucune donnée saisie",
+      "resultat_attendu": "Titre « Open New Account » ; types proposés : CHECKING et SAVINGS ; montant du dépôt minimum annoncé (« A minimum of $100.00 … ») ; le compte existant figure dans la liste des comptes sources.",
+      "script": "tests/test_03_ouverture_compte.py",
+      "fonction_automatisee": "test_tc_opn_01_affichage_formulaire"
+    },
+    {
+      "id": "TC-OPN-02",
+      "fonctionnalite": "F3 - Ouverture de compte",
+      "responsable": "Achraf Louati",
+      "titre": "Ouverture d'un compte courant (CHECKING)",
+      "technique": "Partition d'équivalence (type CHECKING) ; cas d'utilisation",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant son compte initial.",
+      "etapes": [
+        "Ouvrir la page openaccount.htm.",
+        "Choisir le type CHECKING et le compte source.",
+        "Cliquer sur « Open New Account »."
+      ],
+      "donnees": "Type = CHECKING ; compte source = compte initial",
+      "resultat_attendu": "Titre « Account Opened! », message « Congratulations, your account is now open. » et numéro du nouveau compte ; le compte apparaît dans « Accounts Overview ».",
+      "script": "tests/test_03_ouverture_compte.py",
+      "fonction_automatisee": "test_tc_opn_02_ouverture_checking"
+    },
+    {
+      "id": "TC-OPN-03",
+      "fonctionnalite": "F3 - Ouverture de compte",
+      "responsable": "Achraf Louati",
+      "titre": "Ouverture d'un compte épargne (SAVINGS)",
+      "technique": "Partition d'équivalence (type SAVINGS)",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant son compte initial.",
+      "etapes": [
+        "Ouvrir la page openaccount.htm.",
+        "Choisir le type SAVINGS et le compte source.",
+        "Cliquer sur « Open New Account ».",
+        "Cliquer sur le numéro du nouveau compte."
+      ],
+      "donnees": "Type = SAVINGS ; compte source = compte initial",
+      "resultat_attendu": "Compte ouvert ; la page « Account Details » indique « Account Type: SAVINGS ».",
+      "script": "tests/test_03_ouverture_compte.py",
+      "fonction_automatisee": "test_tc_opn_03_ouverture_savings"
+    },
+    {
+      "id": "TC-OPN-04",
+      "fonctionnalite": "F3 - Ouverture de compte",
+      "responsable": "Achraf Louati",
+      "titre": "Dépôt minimum transféré depuis le compte source",
+      "technique": "Test basé sur les exigences (règle du dépôt minimum)",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant son compte initial.",
+      "etapes": [
+        "Noter les soldes dans « Accounts Overview ».",
+        "Ouvrir un compte CHECKING depuis le compte initial.",
+        "Revenir sur « Accounts Overview » et comparer les soldes."
+      ],
+      "donnees": "Type = CHECKING ; compte source = compte initial",
+      "resultat_attendu": "Le nouveau compte a un solde égal au dépôt minimum (100,00 $) ; le compte source est débité du même montant.",
+      "script": "tests/test_03_ouverture_compte.py",
+      "fonction_automatisee": "test_tc_opn_04_depot_minimum"
+    },
+    {
+      "id": "TC-OPN-05",
+      "fonctionnalite": "F3 - Ouverture de compte",
+      "responsable": "Achraf Louati",
+      "titre": "Ouverture depuis un compte au solde insuffisant (0 $)",
+      "technique": "Analyse des valeurs limites (solde = minimum, puis 0 $ < minimum)",
+      "priorite": "Haute",
+      "preconditions": "Un compte A1 a un solde de 0 $ (il a reçu 100 $ puis financé un compte A2).",
+      "etapes": [
+        "Ouvrir un compte A1 depuis le compte initial.",
+        "Ouvrir un compte A2 avec A1 comme source (A1 = 0 $).",
+        "Ouvrir un nouveau compte avec A1 comme source.",
+        "Consulter « Accounts Overview »."
+      ],
+      "donnees": "Compte source = A1 (solde 0 $)",
+      "resultat_attendu": "Ouverture refusée avec un message explicite (solde insuffisant) ; le solde de A1 reste à 0 $.",
+      "script": "tests/test_03_ouverture_compte.py",
+      "fonction_automatisee": "test_tc_opn_05_solde_insuffisant"
+    },
+    {
+      "id": "TC-TRF-01",
+      "fonctionnalite": "F4 - Virement",
+      "responsable": "Louay Sakli",
+      "titre": "Virement valide de 100 $ entre deux comptes",
+      "technique": "Partition d'équivalence (0 < montant ≤ solde)",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant deux comptes A et B.",
+      "etapes": [
+        "Noter les soldes de A et B.",
+        "Ouvrir « Transfer Funds ».",
+        "Saisir 100 et choisir A → B.",
+        "Cliquer sur « Transfer ».",
+        "Vérifier les soldes."
+      ],
+      "donnees": "Amount = 100 ; From = A ; To = B",
+      "resultat_attendu": "« Transfer Complete! » et « $100.00 has been transferred from account #A to account #B. » ; A débité de 100 $ et B crédité de 100 $.",
+      "script": "tests/test_04_virement.py",
+      "fonction_automatisee": "test_tc_trf_01_virement_valide"
+    },
+    {
+      "id": "TC-TRF-02",
+      "fonctionnalite": "F4 - Virement",
+      "responsable": "Louay Sakli",
+      "titre": "Virement avec un montant vide",
+      "technique": "Partition d'équivalence (classe invalide : montant vide)",
+      "priorite": "Moyenne",
+      "preconditions": "Client connecté possédant deux comptes A et B.",
+      "etapes": [
+        "Ouvrir « Transfer Funds ».",
+        "Laisser « Amount » vide et choisir A → B.",
+        "Cliquer sur « Transfer »."
+      ],
+      "donnees": "Amount = (vide)",
+      "resultat_attendu": "Message « The amount cannot be empty. » ; aucun virement, soldes inchangés.",
+      "script": "tests/test_04_virement.py",
+      "fonction_automatisee": "test_tc_trf_02_montant_vide"
+    },
+    {
+      "id": "TC-TRF-03",
+      "fonctionnalite": "F4 - Virement",
+      "responsable": "Louay Sakli",
+      "titre": "Virement avec un montant non numérique",
+      "technique": "Partition d'équivalence (classe invalide : texte)",
+      "priorite": "Moyenne",
+      "preconditions": "Client connecté possédant deux comptes A et B.",
+      "etapes": [
+        "Ouvrir « Transfer Funds ».",
+        "Saisir « abc » et choisir A → B.",
+        "Cliquer sur « Transfer »."
+      ],
+      "donnees": "Amount = abc",
+      "resultat_attendu": "Message « Please enter a valid amount. » ; soldes inchangés.",
+      "script": "tests/test_04_virement.py",
+      "fonction_automatisee": "test_tc_trf_03_montant_non_numerique"
+    },
+    {
+      "id": "TC-TRF-04",
+      "fonctionnalite": "F4 - Virement",
+      "responsable": "Louay Sakli",
+      "titre": "Virement avec un montant négatif",
+      "technique": "Analyse des valeurs limites (montant ≤ 0) ; estimation d'erreur",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant deux comptes A et B.",
+      "etapes": [
+        "Ouvrir « Transfer Funds ».",
+        "Saisir -50 et choisir A → B.",
+        "Cliquer sur « Transfer »."
+      ],
+      "donnees": "Amount = -50",
+      "resultat_attendu": "Virement refusé avec un message d'erreur ; soldes inchangés.",
+      "script": "tests/test_04_virement.py",
+      "fonction_automatisee": "test_tc_trf_04_montant_negatif"
+    },
+    {
+      "id": "TC-TRF-05",
+      "fonctionnalite": "F4 - Virement",
+      "responsable": "Louay Sakli",
+      "titre": "Virement d'un montant supérieur au solde",
+      "technique": "Analyse des valeurs limites (montant > solde disponible)",
+      "priorite": "Haute",
+      "preconditions": "Client connecté possédant deux comptes A et B.",
+      "etapes": [
+        "Noter le solde de A.",
+        "Ouvrir « Transfer Funds ».",
+        "Saisir un montant égal au solde de A + 1 000 et choisir A → B.",
+        "Cliquer sur « Transfer »."
+      ],
+      "donnees": "Amount = solde de A + 1 000",
+      "resultat_attendu": "Virement refusé (solde insuffisant) ; aucun compte ne devient négatif.",
+      "script": "tests/test_04_virement.py",
+      "fonction_automatisee": "test_tc_trf_05_solde_insuffisant"
+    }
+  ]
+}
